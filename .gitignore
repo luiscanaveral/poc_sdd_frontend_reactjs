@@ -1,0 +1,33 @@
+# ---- Dependencies ----
+node_modules/
+
+# ---- Vite build / cache ----
+dist/
+.vite/
+
+# ---- Environment variables ----
+# Keep real/local secrets private; track only non-sensitive defaults + examples.
+.env
+.env.local
+.env*.local
+!.env.example
+!.env.development   # dev-only defaults (empty base URL => Vite proxy; no secrets)
+
+# ---- Auto-generated OpenAPI types ----
+# Regenerated from openapi/swagger.json via `npm run openapi:gen`.
+src/api/generated/
+
+# ---- TypeScript ----
+*.tsbuildinfo
+
+# ---- IDE / Editor ----
+.vscode/
+.idea/
+*.suo
+*.swp
+*.swo
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+__MACOSX/
