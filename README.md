@@ -10,20 +10,20 @@ A proof-of-concept **TODO List** frontend built with plain React + TypeScript (b
 
 ## Tech stack
 
-| Layer           | Package                         |
-| --------------- | ------------------------------- |
-| Build / dev     | Vite 8                          |
-| UI              | React 19 + react-dom 19         |
-| Language        | TypeScript 5                    |
-| OpenAPI types   | `openapi-typescript` 7          |
-| Typed HTTP client | `openapi-fetch` 0.17          |
-| Formatting      | Prettier 3                      |
+| Layer             | Package                 |
+| ----------------- | ----------------------- |
+| Build / dev       | Vite 8                  |
+| UI                | React 19 + react-dom 19 |
+| Language          | TypeScript 5            |
+| OpenAPI types     | `openapi-typescript` 7  |
+| Typed HTTP client | `openapi-fetch` 0.17    |
+| Formatting        | Prettier 3              |
 
 ## Prerequisites
 
 - Node.js >= 20.19 (or >= 22.12) — developed against Node 24.11
 - npm 11+
-- A backend serving the TODO API on `http://localhost:5000` (see *Backend / API contract*). The bundled `openapi/swagger.json` is a placeholder you can replace with your Scalar-generated spec.
+- A backend serving the TODO API on `http://localhost:5000` (see _Backend / API contract_). The bundled `openapi/swagger.json` is a placeholder you can replace with your Scalar-generated spec.
 
 ## Setup
 
@@ -39,10 +39,10 @@ npm run dev           # http://localhost:5173
 
 The app reads these variables (Vite inlines any `VITE_*` key at build time):
 
-| Variable              | Default                  | Description                     |
-| --------------------- | ------------------------ | ------------------------------- |
-| `VITE_API_BASE_URL`   | `http://localhost:5000`  | Backend API base URL            |
-| `VITE_API_TIMEOUT_MS` | `5000`                   | Per-request timeout in ms       |
+| Variable              | Default                 | Description               |
+| --------------------- | ----------------------- | ------------------------- |
+| `VITE_API_BASE_URL`   | `http://localhost:5000` | Backend API base URL      |
+| `VITE_API_TIMEOUT_MS` | `5000`                  | Per-request timeout in ms |
 
 Env files:
 
@@ -82,10 +82,10 @@ The hand-written API layer consumes the generated types:
 Example usage (see `src/hooks/useTodos.ts`):
 
 ```ts
-import { fetchTodos, createTodo } from "./api/todos";
+import { fetchTodos, createTodo } from './api/todos';
 
-const todos = await fetchTodos();              // typed as Todo[]
-const created = await createTodo({ title: "New" }); // typed request body
+const todos = await fetchTodos(); // typed as Todo[]
+const created = await createTodo({ title: 'New' }); // typed request body
 ```
 
 ## Backend / API contract
@@ -98,17 +98,17 @@ const created = await createTodo({ title: "New" }); // typed request body
   "title": "Buy groceries",
   "description": "Milk, eggs, and bread",
   "isCompleted": false,
-  "createdAt": "2026-08-12T10:00:00Z" // ISO 8601 date-time (UTC)
+  "createdAt": "2026-08-12T10:00:00Z", // ISO 8601 date-time (UTC)
 }
 ```
 
-| Method   | Path              | Description                                   |
-| -------- | ----------------- | --------------------------------------------- |
-| GET      | `/api/todos`      | List all items                                |
-| POST     | `/api/todos`      | Create (body: `title`, `description?`)        |
-| GET      | `/api/todos/{id}` | Get one                                       |
-| PUT      | `/api/todos/{id}` | Update (body: `title?`, `description?`, `isCompleted?`) |
-| DELETE   | `/api/todos/{id}` | Delete (204)                                  |
+| Method | Path              | Description                                             |
+| ------ | ----------------- | ------------------------------------------------------- |
+| GET    | `/api/todos`      | List all items                                          |
+| POST   | `/api/todos`      | Create (body: `title`, `description?`)                  |
+| GET    | `/api/todos/{id}` | Get one                                                 |
+| PUT    | `/api/todos/{id}` | Update (body: `title?`, `description?`, `isCompleted?`) |
+| DELETE | `/api/todos/{id}` | Delete (204)                                            |
 
 > The bundled spec is a **placeholder** for the POC. Your backend publishes its own OpenAPI doc via **Scalar**. To align the frontend with the real backend, replace `openapi/swagger.json` (or point the `openapi:gen` script at your live spec URL) and re-run `npm run openapi:gen`.
 
@@ -120,6 +120,24 @@ npm run preview      # preview the production build locally
 npm run typecheck    # tsc --noEmit - recommended in CI
 npm run format       # prettier
 ```
+
+## API E2E tests
+
+The project includes a Playwright suite under `e2e/` that exercises the TODO API directly
+through HTTP requests. Start a compatible backend first, then run:
+
+```bash
+npm run test:e2e
+```
+
+The suite defaults to `http://localhost:5000`. Override the target for another environment:
+
+```bash
+E2E_API_BASE_URL=http://localhost:5080 npm run test:e2e
+```
+
+Use `npm run test:e2e:report` for the HTML report. Failed or retried runs retain Playwright
+evidence in `playwright-report/`; test-created TODOs are cleaned up automatically.
 
 ## Project structure
 
@@ -160,17 +178,16 @@ npm run format       # prettier
 
 ## Scripts
 
-| Script          | Description                                      |
-| --------------- | ------------------------------------------------ |
-| `dev`           | Vite dev server (http://localhost:5173)          |
-| `build`         | Production build → `dist/`                       |
-| `preview`       | Preview the production build                     |
-| `typecheck`     | `tsc --noEmit`                                   |
-| `openapi:gen`   | Regenerate types from `openapi/swagger.json`     |
-| `format`        | `prettier --write`                               |
+| Script        | Description                                  |
+| ------------- | -------------------------------------------- |
+| `dev`         | Vite dev server (http://localhost:5173)      |
+| `build`       | Production build → `dist/`                   |
+| `preview`     | Preview the production build                 |
+| `typecheck`   | `tsc --noEmit`                               |
+| `openapi:gen` | Regenerate types from `openapi/swagger.json` |
+| `format`      | `prettier --write`                           |
 
 ## Notes
 
 - **Port 5000 on macOS** is sometimes occupied by AirPlay/AirTunes. If so, run your backend on another port and update `VITE_API_BASE_URL` (in `.env` / `.env.local`) and the `server.proxy` target in `vite.config.ts`.
 - ESLint is intentionally not wired up to keep the dependency set minimal; add it later via `npm init @eslint/config@latest` if desired.
-

@@ -16,9 +16,9 @@ and validation.
 
 **Purpose**: Add the test dependency and repository-level execution structure.
 
-- [ ] T001 [P] Add `@playwright/test` as a development dependency in `package.json` and `package-lock.json`
-- [ ] T002 [P] Create the E2E directory structure in `e2e/fixtures/`, `e2e/tests/`, and `e2e/utils/`
-- [ ] T003 [P] Ignore Playwright output directories `playwright-report/` and `test-results/` in `.gitignore`
+- [X] T001 [P] Add `@playwright/test` as a development dependency in `package.json` and `package-lock.json`
+- [X] T002 [P] Create the E2E directory structure in `e2e/fixtures/`, `e2e/tests/`, and `e2e/utils/`
+- [X] T003 [P] Ignore Playwright output directories `playwright-report/` and `test-results/` in `.gitignore`
 
 ---
 
@@ -29,11 +29,11 @@ before any user story implementation.
 
 **⚠️ CRITICAL**: User story work depends on this phase.
 
-- [ ] T004 Configure Playwright projects, timeout, `E2E_API_BASE_URL` default, list/HTML reporters, and failure tracing in `e2e/playwright.config.ts`
-- [ ] T005 Extend `tsconfig.json` so E2E TypeScript files are typechecked without changing the application `src/` boundary
-- [ ] T006 Create unique TODO payload and response assertion helpers in `e2e/utils/test-data.ts`
-- [ ] T007 Create the shared Playwright request fixture with base URL logging, created-resource tracking, and teardown cleanup in `e2e/fixtures/api.fixture.ts`
-- [ ] T008 Add `test:e2e` and `test:e2e:report` scripts to `package.json` for normal and HTML-report execution
+- [X] T004 Configure Playwright projects, timeout, `E2E_API_BASE_URL` default, list/HTML reporters, and failure tracing in `e2e/playwright.config.ts`
+- [X] T005 Extend `tsconfig.json` so E2E TypeScript files are typechecked without changing the application `src/` boundary
+- [X] T006 Create unique TODO payload and response assertion helpers in `e2e/utils/test-data.ts`
+- [X] T007 Create the shared Playwright request fixture with base URL logging, created-resource tracking, and teardown cleanup in `e2e/fixtures/api.fixture.ts`
+- [X] T008 Add `test:e2e` and `test:e2e:report` scripts to `package.json` for normal and HTML-report execution
 
 **Checkpoint**: The Playwright runner can start against the configured backend and shared
 fixtures are available to user story tests.
@@ -50,8 +50,8 @@ that the suite discovers the API spec, performs a real request, and reports the 
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Create the API suite smoke test that calls the TODO collection endpoint and asserts a successful collection response in `e2e/tests/suite-run.api.spec.ts`
-- [ ] T010 [US1] Document backend prerequisites, `E2E_API_BASE_URL`, `npm run test:e2e`, and expected pass/fail behavior in `README.md`
+- [X] T009 [US1] Create the API suite smoke test that calls the TODO collection endpoint and asserts a successful collection response in `e2e/tests/suite-run.api.spec.ts`
+- [X] T010 [US1] Document backend prerequisites, `E2E_API_BASE_URL`, `npm run test:e2e`, and expected pass/fail behavior in `README.md`
 
 **Checkpoint**: User Story 1 is independently runnable and demonstrates the MVP test harness.
 
@@ -67,11 +67,11 @@ operation asserts status and response data, then confirm no created TODO remains
 
 ### Implementation for User Story 2
 
-- [ ] T011 [US2] Implement the TODO list assertion against `/api/todos` in `e2e/tests/todos.api.spec.ts`
-- [ ] T012 [US2] Implement create and retrieve assertions using the created resource ID in `e2e/tests/todos.api.spec.ts`
-- [ ] T013 [US2] Implement update and subsequent retrieval assertions for title, description, and completion state in `e2e/tests/todos.api.spec.ts`
-- [ ] T014 [US2] Implement delete and cleanup assertions, including the documented deletion status, in `e2e/tests/todos.api.spec.ts`
-- [ ] T015 [US2] Add invalid-input and missing-resource scenarios for create/update/get behavior in `e2e/tests/todos.api.spec.ts`
+- [X] T011 [US2] Implement the TODO list assertion against `/api/todos` in `e2e/tests/todos.api.spec.ts`
+- [X] T012 [US2] Implement create and retrieve assertions using the created resource ID in `e2e/tests/todos.api.spec.ts`
+- [X] T013 [US2] Implement update and subsequent retrieval assertions for title, description, and completion state in `e2e/tests/todos.api.spec.ts`
+- [X] T014 [US2] Implement delete and cleanup assertions, including the documented deletion status, in `e2e/tests/todos.api.spec.ts`
+- [X] T015 [US2] Add invalid-input and missing-resource scenarios for create/update/get behavior in `e2e/tests/todos.api.spec.ts`
 
 **Checkpoint**: User Story 2 covers 100% of the TODO lifecycle operations exposed by the
 current OpenAPI contract and is independently executable.
@@ -88,9 +88,9 @@ backend and inspect the terminal/HTML output for the selected target and failure
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] Add explicit base URL and operation context to request-fixture diagnostics in `e2e/fixtures/api.fixture.ts`
-- [ ] T017 [US3] Configure retry, trace-on-first-retry, and HTML/list report output for failed runs in `e2e/playwright.config.ts`
-- [ ] T018 [US3] Add environment override and failure-troubleshooting instructions to `specs/002-playwright-api-e2e/quickstart.md`
+- [X] T016 [US3] Add explicit base URL and operation context to request-fixture diagnostics in `e2e/fixtures/api.fixture.ts`
+- [X] T017 [US3] Configure retry, trace-on-first-retry, and HTML/list report output for failed runs in `e2e/playwright.config.ts`
+- [X] T018 [US3] Add environment override and failure-troubleshooting instructions to `specs/002-playwright-api-e2e/quickstart.md`
 
 **Checkpoint**: User Story 3 distinguishes environment failures from assertions and retains
 evidence sufficient to identify the failed operation.
@@ -101,9 +101,9 @@ evidence sufficient to identify the failed operation.
 
 **Purpose**: Verify the complete feature without weakening existing project quality gates.
 
-- [ ] T019 [P] Run `npm run typecheck` and resolve E2E typing issues in `tsconfig.json`, `e2e/fixtures/api.fixture.ts`, `e2e/tests/suite-run.api.spec.ts`, and `e2e/tests/todos.api.spec.ts`
-- [ ] T020 [P] Run `npm run build` and confirm the E2E setup does not alter the production bundle in `package.json` and `vite.config.ts`
-- [ ] T021 Run the complete validation scenarios from `specs/002-playwright-api-e2e/quickstart.md` and record any environment limitation there
+- [X] T019 [P] Run `npm run typecheck` and resolve E2E typing issues in `tsconfig.json`, `e2e/fixtures/api.fixture.ts`, `e2e/tests/suite-run.api.spec.ts`, and `e2e/tests/todos.api.spec.ts`
+- [X] T020 [P] Run `npm run build` and confirm the E2E setup does not alter the production bundle in `package.json` and `vite.config.ts`
+- [X] T021 Run the complete validation scenarios from `specs/002-playwright-api-e2e/quickstart.md` and record any environment limitation there
 
 ---
 

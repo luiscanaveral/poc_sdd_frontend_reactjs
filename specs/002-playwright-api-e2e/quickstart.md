@@ -34,6 +34,16 @@ npm run test:e2e
 Run the suite in a visible/debug mode when diagnosing a local failure using the Playwright
 command exposed by the project scripts.
 
+Use `npm run test:e2e:report` to generate the HTML report. The configured report includes
+the selected API base URL in the test output, and retries retain trace evidence for failures.
+
+If the backend is unavailable, the command must fail rather than report a pass. The terminal
+output identifies the API target; use the HTML report to inspect the failed operation and
+request evidence.
+
+On macOS, port `5000` may be occupied by AirPlay/AirTunes. If requests receive an AirTunes
+`403` response, run the backend on another port and set `E2E_API_BASE_URL` accordingly.
+
 ## Expected validation scenarios
 
 1. With a healthy backend, the suite passes list, create, get, update, and delete checks.

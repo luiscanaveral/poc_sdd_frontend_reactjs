@@ -9,7 +9,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,json,html}\" \"openapi/**/*.json\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json,html}\" \"e2e/**/*.{ts,tsx}\" \"openapi/**/*.json\"",
+    "test:e2e": "playwright test --config=e2e/playwright.config.ts",
+    "test:e2e:report": "playwright test --config=e2e/playwright.config.ts --reporter=html",
     "openapi:gen": "openapi-typescript openapi/swagger.json -o src/api/generated/index.ts && prettier --write src/api/generated/index.ts"
   },
   "dependencies": {
@@ -18,6 +20,8 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.5",
